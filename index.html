@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="玄机阁：传统子平八字排盘与《周易》卦爻占卜，纯本地离线计算。">
+  <meta name="author" content="GitHub-Yilai0416">
+  <meta name="github" content="https://github.com/Yilai0416">
+  <title>玄机阁 · 生辰八字与易经占卜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23a23a2a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f2e9d8'%3E%E6%98%93%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <svg class="bg-taiji" viewBox="0 0 200 200" focusable="false">
+      <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M100,3 A97,97 0 0 1 100,197 A48.5,48.5 0 0 1 100,100 A48.5,48.5 0 0 0 100,3 Z" fill="currentColor" opacity="0.9"/>
+      <circle cx="100" cy="51.5" r="12" fill="#f1e7d4"/>
+      <circle cx="100" cy="148.5" r="12" fill="currentColor"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.55"/>
+    </svg>
+    <div class="bg-char">易</div>
+    <div class="bg-trigrams">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
+  </div>
+
+  <header class="site-header">
+    <p class="header-verse">观天之道 · 执天之行</p>
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><span>知</span><span>命</span></div>
+      <h1>玄机阁</h1>
+      <p class="subtitle">生辰八字 · 命理推演</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="功能切换">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="bazi">八字命理</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="yijing">易经占卜</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="about">说明</button>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <!-- ================= 八字命理 ================= -->
+    <section class="panel active" id="panel-bazi" role="tabpanel">
+      <div class="scroll-card form-card">
+        <div class="card-head">
+          <span class="ornament" aria-hidden="true">◆</span>
+          <h2>生辰录入</h2>
+          <p>以公历或农历生辰入局，按节气立四柱、定十神、排大运</p>
+        </div>
+
+        <form id="bazi-form" novalidate autocomplete="off">
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">姓名 <em>（选填）</em></span>
+              <input id="input-name" type="text" maxlength="12" placeholder="如何称呼您">
+            </label>
+
+            <div class="field">
+              <span class="field-label">性别</span>
+              <div class="segmented" id="gender-seg" role="group" aria-label="性别">
+                <button type="button" data-gender="1" class="active">男 · 乾</button>
+                <button type="button" data-gender="0">女 · 坤</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">历法</span>
+              <div class="segmented" id="calendar-seg" role="group" aria-label="历法">
+                <button type="button" data-cal="solar" class="active">公历（阳历）</button>
+                <button type="button" data-cal="lunar">农历（阴历）</button>
+              </div>
+            </div>
+
+            <div class="field date-field">
+              <span class="field-label">出生日期</span>
+              <div class="date-row">
+                <input id="birth-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="年份" aria-label="出生年份">
+                <select id="birth-month" aria-label="出生月份"></select>
+                <select id="birth-day" aria-label="出生日"></select>
+              </div>
+              <small class="mini" id="date-hint">请输入 1900–2100 年之间的年份</small>
+            </div>
+
+            <div class="field">
+              <span class="field-label">出生时刻</span>
+              <div class="date-row">
+                <select id="birth-hour" aria-label="出生时"></select>
+                <select id="birth-minute" aria-label="出生分"></select>
+              </div>
+              <small class="mini" id="shichen-hint">请选择出生时辰</small>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary>高级选项 · 真太阳时 / 晚子时流派</summary>
+            <div class="advanced-body">
+              <div class="adv-block">
+                <label class="check-line">
+                  <input type="checkbox" id="tst-toggle">
+                  <span>按真太阳时校正（推荐知晓出生地者使用）</span>
+                </label>
+                <div class="tst-fields" id="tst-fields" hidden>
+                  <label class="field-inline">
+                    <span>出生地经度</span>
+                    <input id="birth-lon" type="number" min="73" max="135" step="0.01" placeholder="如 114.41" inputmode="decimal">
+                  </label>
+                  <label class="field-inline">
+                    <span>常用城市</span>
+                    <select id="city-select"><option value="">— 选择自动填入 —</option></select>
+                  </label>
+                  <p class="mini">校正公式：北京时间 +（经度 − 120°）× 4 分钟 + 均时差。不开启则按北京时间排盘。</p>
+                </div>
+              </div>
+
+              <fieldset class="sect-field">
+                <legend>晚子时（23:00–23:59）日柱规则</legend>
+                <label><input type="radio" name="late-zi" value="1" checked> 子时换日 · 流派一（推荐，主流排盘法）</label>
+                <label><input type="radio" name="late-zi" value="2"> 子时不换日 · 流派二</label>
+              </fieldset>
+            </div>
+          </details>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn-primary" type="submit" id="bazi-submit">排 盘 论 命</button>
+          <p class="privacy-hint">纯本地计算 · 断网可用 · 不收集任何信息</p>
+        </form>
+      </div>
+
+      <div id="bazi-result" class="result-wrap" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- ================= 易经占卜 ================= -->
+    <section class="panel" id="panel-yijing" role="tabpanel">
+      <div class="scroll-card form-card">
+        <div class="card-head">
+          <span class="ornament" aria-hidden="true">◆</span>
+          <h2>起卦问事</h2>
+          <p>静心默念所问之事，三息之后，再行起卦</p>
+        </div>
+
+        <div class="yq-form">
+          <label class="field">
+            <span class="field-label">所问之事 <em>（选填，写下更专注）</em></span>
+            <textarea id="yq-question" maxlength="120" rows="3" placeholder="例如：近期工作变动，宜进宜守？"></textarea>
+          </label>
+
+          <div class="field">
+            <span class="field-label">起卦方式</span>
+            <div class="segmented" id="cast-method-seg" role="group" aria-label="起卦方式">
+              <button type="button" data-method="time" class="active">时间起卦（梅花易数）</button>
+              <button type="button" data-method="coin">铜钱摇卦（六爻）</button>
+            </div>
+            <small class="mini" id="cast-hint">以当下农历年月日时数起卦，动爻依总数取余而定。</small>
+          </div>
+
+          <button class="btn-primary" type="button" id="cast-btn">起 卦</button>
+          <p class="privacy-hint">卦辞爻辞取自通行本《周易》，白话解读仅供参考</p>
+        </div>
+      </div>
+
+      <div id="yq-result" class="result-wrap" hidden aria-live="polite"></div>
+
+      <div class="scroll-card">
+        <div class="card-head">
+          <span class="ornament" aria-hidden="true">◆</span>
+          <h2>六十四卦 · 速查</h2>
+          <p>点击任一卦象，查看卦辞、爻辞与白话解读</p>
+        </div>
+        <div class="hex-grid" id="hex-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 说明 ================= -->
+    <section class="panel" id="panel-about" role="tabpanel">
+      <div class="scroll-card about-card">
+        <div class="card-head">
+          <span class="ornament" aria-hidden="true">◆</span>
+          <h2>排盘依据与数据说明</h2>
+          <p>知其然，也知其所以然</p>
+        </div>
+
+        <div class="about-section">
+          <h3>一、历法与排盘规则</h3>
+          <ul>
+            <li><strong>年柱以立春为界</strong>，而非农历正月初一；立春前出生仍属上一年干支。</li>
+            <li><strong>月柱以二十四节气中的「节」为界</strong>（立春、惊蛰、清明、立夏、芒种、小暑、立秋、白露、寒露、立冬、大雪、小寒），而非农历月份。</li>
+            <li>日柱按连续干支日推算；<strong>晚子时（23:00–23:59）</strong>提供两种流派：换日（默认，主流）与不换日。</li>
+            <li>时柱按十二时辰推算，日干化时干；可选<strong>真太阳时</strong>，按出生地经度与均时差校正钟表时间后再排盘，对生于时辰交界的命例尤为重要。</li>
+            <li>地支藏干、十神、纳音、十二长生（星运）、旬空、胎元、命宫、身宫均按传统子平法则推算。</li>
+            <li>大运按「阳男阴女顺排、阴男阳女逆排」，起运依出生至相邻节气的时长折算，年龄以虚岁计。</li>
+          </ul>
+        </div>
+
+        <div class="about-section">
+          <h3>二、解读模型</h3>
+          <p>命局解读采用可复现的量化模型：五行能量按天干、地支藏干及月令权重加权；日主强弱比较「生扶」与「克泄耗」力量；喜用神按身强取克泄耗、身弱取生扶的原则推演，再据十神组合生成性格、事业、财运、感情、健康等分项文字。</p>
+          <p>传统命理流派众多、师承各异，同一命局在不同体系下的判断可能不同。本工具提供的是<strong>一种自洽的参考视角</strong>，而非唯一答案，更不是宿命论。</p>
+        </div>
+
+        <div class="about-section">
+          <h3>三、准确性说明</h3>
+          <p>历法计算采用 <strong>lunar-javascript 1.7.9</strong>（寿星天文历算法），支持 1900–2100 年公历/农历互转、精确节气时刻、闰月与晚子时流派。开发过程中以<strong>独立的寿星天文历实现（sxtwl）</strong>做了交叉验证：随机抽取 8,776 组出生时刻（含晚子时、时辰边界与节气瞬间 ±1 分钟），四柱结果逐一比对一致；1900–2100 年逐日 73,414 天比对，日柱 100% 一致，农历日期仅 2057 年九月存在朔日临界分歧（朔发生于北京时间 2057-09-29 00:00:36，本工具定该日为初一）。</p>
+          <p>2,388 个「节」的节气时刻与 sxtwl 相比，最大相差 54 秒、均值约 16 秒；节气换月以精确时刻为界，出生在节气当日前后数分钟内者，四柱结果即随节气时刻切换。</p>
+          <p>卦爻辞取自公开校勘的《周易》通行本数据集（含六十四卦卦辞、三百八十四爻爻辞及白话释义），起卦采用梅花易数时间起卦法与三枚铜钱六爻法。</p>
+        </div>
+
+        <div class="about-section">
+          <h3>四、免责声明</h3>
+          <p>本站内容属于<strong>中国传统文化研究与娱乐用途</strong>，不构成医疗、法律、投资、婚姻、职业等任何领域的专业建议。人生由选择与行动构成，命理所述仅供自我观察与思考；遇重大事项，请咨询相应专业人士。依据本站内容所作决定，风险自负。</p>
+        </div>
+
+        <div class="about-section">
+          <h3>五、隐私与使用</h3>
+          <ul>
+            <li>全部计算在浏览器本地完成，<strong>不联网、不收集、不上传</strong>任何出生信息或提问内容。</li>
+            <li>双击 <code>index.html</code> 即可离线使用，建议使用 Chrome / Edge 浏览器。</li>
+            <li>命盘结果支持打印（可另存为 PDF）与复制文本，便于留存对照。</li>
+          </ul>
+          <p class="about-sign">玄机阁 · 丙午年 谨制</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>易者，象也；象也者，像也。</p>
+    <p class="foot-note">传统文化研究与娱乐用途 · 不构成任何专业建议</p>
+    <p class="foot-note">作者：<a href="https://github.com/Yilai0416" target="_blank" rel="noopener">GitHub-Yilai0416</a></p>
+  </footer>
+
+  <!-- 六十四卦速查弹窗 -->
+  <div class="modal" id="hex-modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="hex-modal-title">
+      <button class="modal-close" type="button" data-close="1" aria-label="关闭">×</button>
+      <div id="hex-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="assets/vendor/lunar.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/hexagrams.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
